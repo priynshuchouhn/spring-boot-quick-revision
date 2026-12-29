@@ -1,0 +1,44 @@
+# Spring Boot Quick Revision
+
+> Interactive Spring Boot quick revision: 27 topics from beans to security, 118 annotations, 122 interview questions, flashcards and quizzes.
+
+- URL: https://priynshuchouhn.github.io/spring-boot-quick-revision/
+- Author: Priyanshu Chouhan
+- Free to use, no sign-up. Progress is saved in the visitor's browser.
+
+## Topics
+
+- [Spring & Your First Boot App](https://priynshuchouhn.github.io/spring-boot-quick-revision/#intro): What Spring does, what Boot adds, and the smallest app that answers a request.
+- [HTTP & CRUD Foundations](https://priynshuchouhn.github.io/spring-boot-quick-revision/#http): Read a request, know the status codes, and see the three boundaries of a write.
+- [Beans, IoC & Dependency Injection](https://priynshuchouhn.github.io/spring-boot-quick-revision/#beans): Who creates your objects, how they reach each other, and how long they live.
+- [Configuration & Profiles](https://priynshuchouhn.github.io/spring-boot-quick-revision/#config): One build, many environments: properties, YAML, profiles and which source wins.
+- [Startup, Auto-Config & Events](https://priynshuchouhn.github.io/spring-boot-quick-revision/#startup): What happens after main(), how Boot decides on defaults, and in-process events.
+- [Spring MVC & Layers](https://priynshuchouhn.github.io/spring-boot-quick-revision/#mvc): The path of a request, and what belongs in the controller, service, repository and DTO.
+- [Errors, Filters & Converters](https://priynshuchouhn.github.io/spring-boot-quick-revision/#errors): Turn exceptions into clean responses, and hook into the request at the right place.
+- [Validation, Async & Safe Writes](https://priynshuchouhn.github.io/spring-boot-quick-revision/#validation): Reject bad input early, choose a threading model, and make retries harmless.
+- [Spring Data JPA](https://priynshuchouhn.github.io/spring-boot-quick-revision/#jpa): Repositories, query methods, paging, projections, and when plain SQL is better.
+- [Transactions](https://priynshuchouhn.github.io/spring-boot-quick-revision/#transactions): All or nothing: @Transactional, rollback rules, propagation and isolation.
+- [AOP & Proxies](https://priynshuchouhn.github.io/spring-boot-quick-revision/#aop): Add behaviour around methods without touching them, and know when it gets skipped.
+- [Build a CRUD API](https://priynshuchouhn.github.io/spring-boot-quick-revision/#crud): All the layers together in one small, complete example.
+- [Annotations: How They Work](https://priynshuchouhn.github.io/spring-boot-quick-revision/#annotations): An annotation is only a label. Know who reads it, and which look-alikes to keep apart.
+- [Hibernate ORM](https://priynshuchouhn.github.io/spring-boot-quick-revision/#hibernate): Entity states, the persistence context, dirty checking and the caches.
+- [Relationships & N+1](https://priynshuchouhn.github.io/spring-boot-quick-revision/#fetching): Map associations, load exactly what you need, and spot the N+1 problem.
+- [Databases, Migrations & Locking](https://priynshuchouhn.github.io/spring-boot-quick-revision/#databases): Pick a store, change the schema safely, and stop two buyers taking the last book.
+- [Embedded Servers](https://priynshuchouhn.github.io/spring-boot-quick-revision/#servers): Tomcat inside your JAR, swapping it for Jetty, and reading connection errors.
+- [Spring Security Basics](https://priynshuchouhn.github.io/spring-boot-quick-revision/#security): Who are you, what may you do, and the filter chain that decides both.
+- [JWT & OAuth2](https://priynshuchouhn.github.io/spring-boot-quick-revision/#jwt): Tokens, the four OAuth2 roles, and an API that validates them properly.
+- [Build Tools](https://priynshuchouhn.github.io/spring-boot-quick-revision/#build): Maven, Gradle, the Boot plugin, and what is inside the executable JAR.
+- [REST API Design](https://priynshuchouhn.github.io/spring-boot-quick-revision/#rest): Methods, idempotency, paging, versioned contracts and good error bodies.
+- [Testing](https://priynshuchouhn.github.io/spring-boot-quick-revision/#testing): Unit, slice and full-context tests: pick the smallest one that proves the point.
+- [Deployment](https://priynshuchouhn.github.io/spring-boot-quick-revision/#deployment): Build once, configure per environment, check health and shut down politely.
+- [Actuator & Observability](https://priynshuchouhn.github.io/spring-boot-quick-revision/#actuator): Health, metrics, logs and traces: see what a running app is doing.
+- [Caching, Async & HTTP Clients](https://priynshuchouhn.github.io/spring-boot-quick-revision/#background): Reuse results, run work later or elsewhere, call other services, accept files.
+- [Resilience & Messaging](https://priynshuchouhn.github.io/spring-boot-quick-revision/#resilience): Survive slow dependencies, and deliver events without losing or repeating them.
+- [JVM, Native & Upgrades](https://priynshuchouhn.github.io/spring-boot-quick-revision/#runtime): Memory, virtual threads, native images, TLS, and moving to Boot 4.
+
+## Related pages
+
+- [DSA Pattern Sheet](https://priynshuchouhn.github.io/dsa-sheet/): LeetCode questions grouped by data structure and pattern, with LeetCode sync.
+- [DSA Quick Revision](https://priynshuchouhn.github.io/dsa-quick-revision/): Data structures and algorithms revision with Java code, Big-O tables and a quiz.
+- [SQL Quick Revision](https://priynshuchouhn.github.io/sql-quick-revision/): SQL revision guide with MySQL syntax, flashcards and a quiz.
+- [SQL Practice Sheet](https://priynshuchouhn.github.io/sql-sheet/): SQL questions grouped by pattern, with LeetCode sync.
