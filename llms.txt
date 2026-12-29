@@ -1,6 +1,6 @@
 # Spring Boot Quick Revision
 
-> Interactive Spring Boot quick revision: 27 topics from beans to security, 118 annotations, 122 interview questions, flashcards and quizzes.
+> Interactive Spring Boot quick revision: 29 topics from beans to security, 133 annotations, 148 interview questions, flashcards and quizzes.
 
 - URL: https://priynshuchouhn.github.io/spring-boot-quick-revision/
 - Author: Priyanshu Chouhan
@@ -34,10 +34,13 @@
 - [Actuator & Observability](https://priynshuchouhn.github.io/spring-boot-quick-revision/#actuator): Health, metrics, logs and traces: see what a running app is doing.
 - [Caching, Async & HTTP Clients](https://priynshuchouhn.github.io/spring-boot-quick-revision/#background): Reuse results, run work later or elsewhere, call other services, accept files.
 - [Resilience & Messaging](https://priynshuchouhn.github.io/spring-boot-quick-revision/#resilience): Survive slow dependencies, and deliver events without losing or repeating them.
+- [Kafka in Code](https://priynshuchouhn.github.io/spring-boot-quick-revision/#kafka): Send, listen, retry, park what fails, and know when an offset is saved.
+- [Spring Cloud: Many Services](https://priynshuchouhn.github.io/spring-boot-quick-revision/#cloud): Find each other, call each other, one front door, one place for settings.
 - [JVM, Native & Upgrades](https://priynshuchouhn.github.io/spring-boot-quick-revision/#runtime): Memory, virtual threads, native images, TLS, and moving to Boot 4.
 
 ## Related pages
 
+- [Java Quick Revision](https://priynshuchouhn.github.io/java-quick-revision/): Java interview revision guide with collections, streams, multithreading, JVM, flashcards and a quiz.
 - [DSA Pattern Sheet](https://priynshuchouhn.github.io/dsa-sheet/): LeetCode questions grouped by data structure and pattern, with LeetCode sync.
 - [DSA Quick Revision](https://priynshuchouhn.github.io/dsa-quick-revision/): Data structures and algorithms revision with Java code, Big-O tables and a quiz.
 - [SQL Quick Revision](https://priynshuchouhn.github.io/sql-quick-revision/): SQL revision guide with MySQL syntax, flashcards and a quiz.
