@@ -1,0 +1,37 @@
+{
+  "name": "Spring Boot Quick Revision",
+  "short_name": "Spring Boot",
+  "id": "/spring-boot-quick-revision/",
+  "start_url": "/spring-boot-quick-revision/",
+  "scope": "/spring-boot-quick-revision/",
+  "display": "standalone",
+  "background_color": "#eef3fb",
+  "theme_color": "#1c4fd1",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
