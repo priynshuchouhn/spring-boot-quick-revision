@@ -347,20 +347,16 @@
     .chips { top: -14px; }
     .sec { padding: 14px 14px 16px; border-radius: 14px; }
     .code pre { font-size: 12px; padding: 12px; }
-    dl.terms { grid-template-columns: 1fr; }
-    dl.terms dd { border-top: 0; padding-top: 0; }
-    dl.terms dt { background: none; padding-bottom: 2px; }
-    dl.terms dt:first-of-type + dd { border-top: 0; }
-    /* wide tables turn into stacked rows */
-    table.stack thead { display: none; }
-    table.stack tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
-    table.stack tr:first-child { border-top: 0; }
-    table.stack td { padding: 0; border: 0; }
-    table.stack td:first-child { flex: 1 1 50%; order: 1; }
-    table.stack td.cxc { flex: none; order: 2; }
-    table.stack td.cxc[data-l]::before { content: attr(data-l) " "; font: 500 10.5px var(--mono); color: var(--soft); text-transform: uppercase; }
-    table.stack td.wide { flex: 1 1 100%; order: 3; color: var(--soft); }
-    table.stack td.wide[data-l]::before { content: attr(data-l) ": "; font-size: 12px; font-weight: 650; }
+    dl.terms { grid-template-columns: minmax(92px, 36%) 1fr; font-size: 14px; }
+    dl.terms dt, dl.terms dd { padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; }
+    /* tables stay tables: the header is always shown, the first column stays in view and wide ones scroll sideways */
+    .tbl { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    table.stack { min-width: calc(92px + (var(--n, 2) - 1) * 95px); font-size: 13.5px; }
+    table.stack th { white-space: normal; vertical-align: bottom; letter-spacing: .03em; }
+    table.stack th, table.stack td { padding: 8px 9px; } table.stack td { vertical-align: top; }
+    table.stack td code { max-width: 220px; word-break: normal; overflow-wrap: break-word; }
+    table.stack th:first-child, table.stack td:first-child { position: sticky; left: 0; z-index: 1; max-width: min(136px, 36vw); overflow-wrap: break-word; box-shadow: inset -1px 0 var(--line); }
+    table.stack td:first-child { background: var(--paper); } table.stack td:first-child code { max-width: min(118px, calc(36vw - 18px)); }
     .bo td:last-child { white-space: normal; }
     .nav2 a { padding: 10px 12px; font-size: 13.5px; }
     .tabs { display: flex; flex: none; background: var(--paper); border-top: 1px solid var(--line);
@@ -782,9 +778,9 @@ class TimeConfig {
     { ann: [
       ["@PostConstruct", "Runs once after dependencies are in place, before the bean is used."],
       ["@PreDestroy", "Runs on a normal shutdown so a bean can release what it holds."] ], g: "Core" },
-    { terms: [
-      ["BeanFactoryPostProcessor", "Edits the **recipes**, before normal objects are created."],
-      ["BeanPostProcessor", "Works on each **object**, and may return a wrapper around it."] ] },
+    { tb: { term: true, hd: ["", "Works on", "When"], rows: [
+      ["BeanFactoryPostProcessor", "The **recipes** for beans.", "Before normal objects are created"],
+      ["BeanPostProcessor", "Each **object**. May return a wrapper around it.", "Before and after its init methods"] ] } },
     { note: "Inside `@PostConstruct` the proxy is not active yet, so `@Transactional` or `@Async` on that same bean will not apply there." } ] },
   { h: "Bean scopes", b: [
     { tb: { hd: ["Scope", "How long one instance lives"], term: true, kind: "scope", k: "Which scope?", rows: [
@@ -1189,10 +1185,11 @@ List<Book> withTag(@Param("tag") String tag);` } },
 `Pageable page = PageRequest.of(0, 20,
         Sort.by("price").and(Sort.by("id")));   // id breaks ties
 Page<Book> result = books.findAll(page);` },
+    { tb: { term: true, hd: ["Returns", "What you get", "Cost", "Good for"], rows: [
+      ["Page", "Rows plus the total count.", "An extra count query", "Page numbers"],
+      ["Slice", "Rows plus only “is there more?”.", "No count query", "Infinite scroll"],
+      ["Keyset pagination", "The rows after the last seen key.", "Fast even far into the list", "Very long lists"] ] } },
     { terms: [
-      ["Page", "Rows plus the total count, which costs an extra query."],
-      ["Slice", "Rows plus only “is there more?”. Good for infinite scroll."],
-      ["Keyset pagination", "Continue after the last seen key instead of skipping rows. Fast even far into the list."],
       ["Projection", "Fetch only some fields, through an interface or a DTO."] ] },
     { cap: "Interface projection", code:
 `interface BookTitle {
@@ -1893,9 +1890,9 @@ public List<OrderView> ordersOf(String userId) { … }` },
   { h: "Passwords", b: [
     { ul: ["Store a slow, salted **hash** (bcrypt, Argon2), never the password.", "Check with `encoder.matches(raw, stored)`. Hashing the same password twice gives **different** strings.", "The delegating encoder stores a prefix such as `{bcrypt}`, so you can change algorithms later.", "Never log passwords or tokens."] } ] },
   { h: "CSRF and CORS", b: [
-    { terms: [
-      ["CSRF", "Another site tricks the browser into sending a request with your cookie."],
-      ["CORS", "The browser rule for which other origins may call your API and read the answer."] ] },
+    { tb: { term: true, hd: ["", "What it is", "What it is about"], rows: [
+      ["CSRF", "An attack: another site tricks the browser into sending a request with your cookie.", "Stopping unwanted **requests**"],
+      ["CORS", "A browser rule: which other origins may call your API and read the answer.", "Allowing other sites to **read**"] ] } },
     { tb: { hd: ["Setup", "CSRF protection"], rows: [
       ["Session cookie in a browser", "Keep it **on**"],
       ["JWT stored in a cookie", "Keep it **on**: the browser still sends it automatically"],
@@ -2252,10 +2249,10 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 25, cache: maven }
       - run: ./mvnw -B verify` },
-    { terms: [
-      ["Continuous integration", "Every change is merged often, and built and tested by a machine."],
-      ["Continuous delivery", "Every good build could go live. A person presses the button."],
-      ["Continuous deployment", "Every good build goes live by itself."] ] } ] },
+    { tb: { term: true, hd: ["", "What happens by itself", "Who puts it live"], rows: [
+      ["Continuous integration", "Every change is merged often, and built and tested.", "Not part of it"],
+      ["Continuous delivery", "Every good build is ready to go live.", "A person presses the button"],
+      ["Continuous deployment", "Every good build goes live.", "Nobody, it is automatic"] ] } } ] },
   { h: "Interview questions", b: [ { qa: [
     ["How do you configure one JAR for several environments?", "With profiles plus settings from environment variables, external files or arguments. The JAR itself never changes."],
     ["Liveness vs readiness?", "Failing liveness restarts the container. Failing readiness only takes it out of the load balancer."],
@@ -3111,7 +3108,7 @@ function codeFig(src, cap, lang) {
 }
 function table(tb) {
   const mono = tb.mono || [], wide = tb.hd.length > 1, lab = j => tb.hd.length > 2 && !tb.term && tb.hd[j] ? ` data-l="${esc(tb.hd[j])}"` : "";
-  const w = el("div", "tbl"), t = el("table", wide ? "stack" : "");
+  const w = el("div", "tbl"), t = el("table", wide ? "stack" : ""); t.style.setProperty("--n", tb.hd.length);
   t.innerHTML = `<thead><tr>${tb.hd.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` + tb.rows.map(r => "<tr>" + r.map((v, j) =>
     mono.includes(j) ? `<td${j ? ` class="wide"${lab(j)}` : ""}><code>${esc(v)}</code></td>`
     : `<td${j ? ` class="wide"${lab(j)}` : ""}>${j && tb.term ? `<span class="hid">${md(v)}</span>` : md(v)}</td>`).join("") + "</tr>").join("") + "</tbody>";
